@@ -1,3 +1,5 @@
+function PCOL(a,v){return typeof v==='string'&&v.charAt(0)==='#'?v:a[(v||0)%a.length]}
+function PCOL2(l){return typeof l.o2==='string'&&l.o2.charAt(0)==='#'?l.o2:OUTC[(l.o2==null?((typeof l.outC==='number'?l.outC:0)+3):l.o2)%OUTC.length]}
 /* ---- belt creator: colour swatches for plates + free colour wheel for strap, accent and plate (and prize plates) ---- */
 (function(){
 const HEX=/^#[0-9a-f]{6}$/i;
@@ -21,7 +23,23 @@ function strapWheel(h,d,k,lbl,chg){
 }
 if(typeof tdCreator==='function'){const _o=tdCreator;tdCreator=function(){let h=_o.apply(this,arguments);try{if(typeof h!=='string')return h;const d=tdraft();h=plateRow(h,d,'tdset','tdcolor');h=strapWheel(h,d,'strap',t('t.strap'),'tdcolor');h=strapWheel(h,d,'strap2',t('t.o.strap2'),'tdcolor')}catch(e){}return h}}
 if(typeof vPrizes==='function'){const _p=vPrizes;vPrizes=function(){let h=_p.apply(this,arguments);try{if(typeof h!=='string')return h;h=plateRow(h,pzd(),'pzset','pzcolor')}catch(e){}return h}}
+
+/* ---- avatar colours: palette index OR any hex colour ---- */
+const AVK=[['skin','av.skin',SKIN],['hairC','av.hairc',HAIRC],['beardC','av.beardc',HAIRC],['outC','av.outc',OUTC],['o2','av.o2',OUTC],['maskC','av.maskc',OUTC]];
+function avWheels(h,l){
+ AVK.forEach(([k,lb,pal])=>{
+  const re=new RegExp('(<div class="px">'+reEsc(t(lb))+'</div><div class="sw">)((?:<button[^>]*data-k="'+k+'"[^>]*></button>)+)(</div>)');
+  h=h.replace(re,(m,a,mid,z)=>{const mm=mid.match(/data-act="(\w+)" data-id="([^"]*)"/);if(!mm)return m;
+   const cur=l?l[k]:null,isHex=typeof cur==='string'&&HEX.test(cur);
+   const extra=isHex?'<button style="background:'+cur+'" class="on" data-act="'+mm[1]+'" data-id="'+mm[2]+'" data-k="'+k+'" data-v="'+cur+'" aria-label="'+cur+'" title="'+cur+'"></button>':'';
+   const base=isHex?cur:(k==='o2'&&cur==null?PCOL2(l||{}):PCOL(pal,cur==null&&k==='beardC'&&l?l.hairC:cur));
+   return a+mid+extra+'<label class="wheel" title="'+esc(wTitle())+'"><input type="color" data-chg="lookcolor" data-act="'+mm[1]+'" data-id="'+mm[2]+'" data-k="'+k+'" value="'+(HEX.test(base||'')?base.toLowerCase():'#cccccc')+'" aria-label="'+esc(wTitle())+'"></label>'+z});
+ });
+ return h}
+if(typeof avEditor==='function'){const _ae=avEditor;avEditor=function(id){let h=_ae.apply(this,arguments);try{if(typeof h==='string')h=avWheels(h,W(id).look)}catch(e){}return h}}
+if(typeof meEditor==='function'){const _me=meEditor;meEditor=function(){let h=_me.apply(this,arguments);try{if(typeof h==='string')h=avWheels(h,START_ME.look)}catch(e){}return h}}
 Object.assign(CHG,{
+ lookcolor(e){if(HEX.test(e.value)&&typeof ACT[e.dataset.act]==='function')ACT[e.dataset.act]({dataset:{id:e.dataset.id,k:e.dataset.k,v:e.value.toLowerCase()}})},
  tdcolor(e){const d=tdraft();if(HEX.test(e.value)){d[e.dataset.k]=e.value.toLowerCase();render()}},
  pzcolor(e){if(HEX.test(e.value)){pzd()[e.dataset.k]=e.value.toLowerCase();render()}}
 });

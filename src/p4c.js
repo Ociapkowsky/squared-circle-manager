@@ -169,7 +169,7 @@ const ACT={
  avedit(e){openModal(avEditor(e.dataset.id))},
  avclose(){closeModal();save();render()},
  avrand(e){const w=W(e.dataset.id);w.look=randLook(Math.random,w.country,w.g==='f');document.getElementById('modal').firstChild.innerHTML=avEditor(e.dataset.id)},
- look(e){const w=W(e.dataset.id),k=e.dataset.k;w.look[k]=(k==='skin'||k==='hairC'||k==='outC'||k==='maskC'||k==='o2'||k==='beardC')?+e.dataset.v:e.dataset.v;document.getElementById('modal').firstChild.innerHTML=avEditor(e.dataset.id)},
+ look(e){const w=W(e.dataset.id),k=e.dataset.k;w.look[k]=(k==='skin'||k==='hairC'||k==='outC'||k==='maskC'||k==='o2'||k==='beardC')?(String(e.dataset.v).charAt(0)==='#'?e.dataset.v:+e.dataset.v):e.dataset.v;document.getElementById('modal').firstChild.innerHTML=avEditor(e.dataset.id)},
  newfeud(){
   const d=G.fd,r=fdSides(d);G.fdmsg='';
   if(!r)G.fdmsg=kd(d.sc).st?'f.nostables':'f.invalid';

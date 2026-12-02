@@ -1,7 +1,7 @@
 /* ============ Graphics and helpers ============ */
 function avatarBase(l,px){
- l=l||{};px=px||64;const sk=SKIN[(l.skin||0)%SKIN.length],hc=HAIRC[(l.hairC||0)%HAIRC.length],oc=OUTC[(l.outC||0)%OUTC.length],mc=OUTC[(l.maskC||0)%OUTC.length];
- const c2=OUTC[(l.o2==null?((l.outC||0)+3):l.o2)%OUTC.length],bc=l.beardC==null?hc:HAIRC[l.beardC%HAIRC.length];
+ l=l||{};px=px||64;const sk=PCOL(SKIN,l.skin),hc=PCOL(HAIRC,l.hairC),oc=PCOL(OUTC,l.outC),mc=PCOL(OUTC,l.maskC);
+ const c2=PCOL2(l),bc=l.beardC==null?hc:PCOL(HAIRC,l.beardC);
  const hair=l.hair||'short',beard=l.beard||'none',outfit=l.outfit||'trunks',mask=l.mask||'none',acc=l.acc||'none',gear=l.gear||'none',face=l.face||'none',build=l.build||'std',neck=l.neck||'none';
  let s='';const R=(x,y,w,h,c,o)=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>'};
  const lum=h=>{h=(h||'#888888').replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];return .3*parseInt(h.slice(0,2),16)+.59*parseInt(h.slice(2,4),16)+.11*parseInt(h.slice(4,6),16)};
@@ -243,7 +243,7 @@ function avatarDerive(l){
  return o}
 function avatar(l,px){
  const d=avatarDerive(l);let sv=avatarBase(d,px);
- const sk=1;const dark=(()=>{try{const oc=OUTC[(d.outC||0)%OUTC.length];const lm=h=>{h=h.replace('#','');return .3*parseInt(h.slice(0,2),16)+.59*parseInt(h.slice(2,4),16)+.11*parseInt(h.slice(4,6),16)};const o=d.outfit||'trunks';return lm(oc)<75&&o!=='singlet'?true:(['pants','suit','jacket','gi','tux','hoodie','leather','bodysuit','tights'].includes(o)&&lm(oc)<75)}catch(e){return false}})();
+ const sk=1;const dark=(()=>{try{const oc=PCOL(OUTC,d.outC);const lm=h=>{h=h.replace('#','');return .3*parseInt(h.slice(0,2),16)+.59*parseInt(h.slice(2,4),16)+.11*parseInt(h.slice(4,6),16)};const o=d.outfit||'trunks';return lm(oc)<75&&o!=='singlet'?true:(['pants','suit','jacket','gi','tux','hoodie','leather','bodysuit','tights'].includes(o)&&lm(oc)<75)}catch(e){return false}})();
  if(dark)sv=sv.replace('<svg ','<svg style="filter:drop-shadow(0 0 .7px rgba(255,255,255,.75))" ');
  return sv}
 function openModal(html){if(!hasDoc)return;const m=document.getElementById('modal');m.innerHTML='<div class="mbox" role="dialog" aria-modal="true">'+html+'</div>';m.hidden=false}
