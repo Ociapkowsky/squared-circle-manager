@@ -41,7 +41,7 @@ function sheetHtml(){const ks=Object.keys(BEAT);const c=22;
    if(r===k){bg='#8a8a8a33';tx='＝';tt+=': '+t('gx.l3')}else if(BEAT[r].indexOf(k)>=0){bg='#2f9e4455';tx='<b style="color:#2f9e44">▲</b>';tt=t('gx.cnt',{a:giNm(r),b:giNm(k)})}else if(BEAT[k].indexOf(r)>=0){bg='#d6336c40';tx='<b style="color:#d6336c">▼</b>';tt=t('gx.cnt',{a:giNm(k),b:giNm(r)})}
    return '<td data-act="gxinfo" data-r="'+r+'" data-c="'+k+'" title="'+esc(tt)+'" style="text-align:center;padding:0;height:'+(c-4)+'px;border-radius:5px;background:'+bg+';cursor:pointer">'+tx+'</td>'}).join('')+'</tr>'});
  return h+'</table></div><div id="gxinfo" class="note" style="min-height:44px;font-size:13px">'+esc(t('gx.tip'))+'</div></div>'}
-Object.assign(ACT,{gxopen(){openModal('<h2>'+esc(t('gx.title'))+'</h2>'+sheetHtml())},
+Object.assign(ACT,{gxopen(){openModal('<div class="row spread"><h2 style="margin:0">'+esc(t('gx.title'))+'</h2><button class="btn sm" data-act="mclose">'+t('f.close')+'</button></div>'+sheetHtml()+'<div class="row" style="margin-top:10px"><button class="btn" data-act="mclose">'+t('f.close')+'</button></div>')},
  gxinfo(e){const r=e.dataset.r,c=e.dataset.c,el=document.getElementById('gxinfo');if(!el)return;let tx='';
   const weak=k=>Object.keys(BEAT).filter(x=>BEAT[x].indexOf(k)>=0);
   if(!c){const g=giDef(r);tx='<b>'+ICO[r]+' '+esc(giNm(r))+'</b> – '+esc(lang==='pl'?g.d[0]:g.d[1])+'<br><span style="color:#2f9e44">▲ '+esc(t('gx.beats'))+': '+BEAT[r].map(giNm).join(', ')+'</span><br><span style="color:#d6336c">▼ '+esc(t('gx.weak'))+': '+weak(r).map(giNm).join(', ')+'</span>'}
